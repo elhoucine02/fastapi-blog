@@ -1,27 +1,24 @@
+"""
+OAuth2 configuration and authentication dependencies.
+"""
 from fastapi import Depends, HTTPException, status
 from fastapi.security import OAuth2PasswordBearer
+
 from JWTtoken import verifyToken
-from typing import Annotated
-from schemas import UserSchema
+from messages import ErrorMessages
 
-oauth2_sheme = OAuth2PasswordBearer(tokenUrl="login")
 
-# def get_current_user_id(token: str = Depends(oauth2_sheme)):
-#     credentials_exception = HTTPException(
-#         status_code=status.HTTP_401_UNAUTHORIZED,
-#         detail=f"Could not validate credentials",
-#         headers={"WWW-Authenticate": "Bearer"},
-#     )
-#     token_data = verifyToken(token, credentials_exception)
-#     return token_data.id
+oauth2_scheme = OAuth2PasswordBearer(tokenUrl="auth/login")
 
-def get_current_user(token: str = Depends(oauth2_sheme)):
+
+def get_current_user(token: str = Depends(oauth2_scheme)):
+    """
+    Dependency to get the current authenticated user from JWT token.
+    Raises 401 if token is invalid.
+    """
     credentials_exception = HTTPException(
         status_code=status.HTTP_401_UNAUTHORIZED,
-        detail=f"Could not validate credentials",
+        detail=ErrorMessages.CREDENTIALS_VALIDATION_FAILED,
         headers={"WWW-Authenticate": "Bearer"},
     )
-    user = verifyToken(token, credentials_exception)
-    return user
-
-
+    return verifyToken(token, credentials_exception)
