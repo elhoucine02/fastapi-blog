@@ -1,0 +1,11 @@
+fastapi
+uvicorn
+sqlalchemy
+dotenv
+psycopg2-binary
+pyjwt
+pwdlib[argon2]
+python-multipart
+passlib
+bcrypt
+python-jose
